@@ -23,6 +23,20 @@
   <!-- Template Main JS File -->
   <script src="{{url('backend/js/main.js')}}"></script>
 
+  @if(session('success'))
+  <script>
+      Swal.fire({
+          title: "Success!",
+          text: "{{ session('success') }}",
+          icon: "success",
+          confirmButtonText: "OK"
+      }).then(() => {
+          window.location.href = "{{ url('/') }}";
+      });
+  </script>
+  @endif
+
+
 </body>
 
 </html>

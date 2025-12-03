@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Pages / Register - NiceAdmin Bootstrap Template</title>
+  <title>Artist Registration</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
@@ -56,40 +56,48 @@
                     <p class="text-center small">Enter your personal details to create account</p>
                   </div>
 
-                  <form class="row g-3 needs-validation" novalidate>
+                  <form action="{{ route('register.store') }}" method="post" class="row g-3 needs-validation" novalidate>
+                    @csrf
                     <div class="col-12">
                       <label for="yourName" class="form-label">First Name</label>
-                      <input type="text" name="fname" class="form-control" id="yourName" required>
-                      <div class="invalid-feedback">Please, enter your name!</div>
+                      <input type="text" name="first_name" class="form-control" id="yourName">
+                      @error("first_name")
+                        <div class="invalid-feedback">{{ $message }}</div>
+                      @enderror 
                     </div>
 
                     <div class="col-12">
                       <label for="yourName" class="form-label">Last Name</label>
-                      <input type="text" name="lname" class="form-control" id="yourName" required>
-                      <div class="invalid-feedback">Please, enter your name!</div>
+                      <input type="text" name="last_name" class="form-control" id="yourName" required>
+                      @error("last_name")
+                        <div class="invalid-feedback">{{ $message }}</div>
+                      @enderror 
                     </div>
 
                     <div class="col-12">
                       <label for="yourEmail" class="form-label">Your Email</label>
                       <input type="email" name="email" class="form-control" id="yourEmail" required>
-                      <div class="invalid-feedback">Please enter a valid Email adddress!</div>
-                    </div>
-
-                    <div class="col-12">
-                      <label for="yourUsername" class="form-label">Username</label>
-                      <div class="input-group has-validation">
-                        <span class="input-group-text" id="inputGroupPrepend">@</span>
-                        <input type="text" name="username" class="form-control" id="yourUsername" required>
-                        <div class="invalid-feedback">Please choose a username.</div>
-                      </div>
+                      @error("email")
+                        <div class="invalid-feedback">{{ $message }}</div>
+                      @enderror 
                     </div>
 
                     <div class="col-12">
                       <label for="yourPassword" class="form-label">Password</label>
                       <input type="password" name="password" class="form-control" id="yourPassword" required>
-                      <div class="invalid-feedback">Please enter your password!</div>
+                      @error("password")
+                        <div class="invalid-feedback">{{ $message }}</div>
+                      @enderror 
                     </div>
 
+                    <div class="col-12">
+                      <label for="yourCPassword" class="form-label">Confirm Password</label>
+                      <input type="password" name="password_confirmation" class="form-control" id="yourCPassword" required>
+                      @error("password_confirmation")
+                        <div class="invalid-feedback">{{ $message }}</div>
+                      @enderror 
+                    </div>
+                    
                     <div class="col-12">
                       <div class="form-check">
                         <input class="form-check-input" name="terms" type="checkbox" value="" id="acceptTerms" required>
@@ -101,7 +109,7 @@
                       <button class="btn btn-primary w-100" type="submit">Create Account</button>
                     </div>
                     <div class="col-12">
-                      <p class="small mb-0">Already have an account? <a href="{{ url('/') }}">Log in</a></p>
+                      <p class="small mb-0">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
                     </div>
                   </form>
 

@@ -11,21 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('customers', function (Blueprint $table) {
+        Schema::create('register', function (Blueprint $table) {
             $table->id();
             $table->string('fname');
             $table->string('lname');
+            $table->string('phone')->nullable(); 
             $table->string('email')->unique();
-            $table->string('phone')->nullable();        
-            $table->string('profile_name');
+            $table->string('password');
+            $table->string('profile_name')->unique();
             $table->string('profile_url');
-            $table->string('instagram_handle')->nullable();
-            $table->string('street');
-            $table->string('street2');
-            $table->string('city');
-            $table->string('zip_code');
-            $table->string('country');
-            $table->string('state');
             $table->timestamps();
         });
     }
@@ -35,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('customers');
+        Schema::dropIfExists('register');
     }
 };

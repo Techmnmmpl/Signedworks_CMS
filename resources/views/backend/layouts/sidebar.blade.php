@@ -4,7 +4,7 @@
     <ul class="sidebar-nav" id="sidebar-nav">
 
       <li class="nav-item">
-        <a class="nav-link " href="{{ url('/home') }}">
+        <a class="nav-link " href="{{ url('/dashboard') }}">
           <i class="bi bi-grid"></i>
           <span>Dashboard</span>
         </a>
@@ -18,9 +18,16 @@
       </li>
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ url('/projects') }}">
+        <a class="nav-link collapsed" href="{{ url('/artcategorylist') }}">
           <i class="bi bi-gem"></i>
-          <span>Projects</span>
+          <span>Art Category</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ url('/art-list') }}">
+          <i class="bi bi-gem"></i>
+          <span>Art</span>
         </a>
       </li>
 

@@ -26,6 +26,9 @@
   <link href="{{url('backend/vendor/remixicon/remixicon.css')}}" rel="stylesheet">
   <link href="{{url('backend/vendor/simple-datatables/style.css')}}" rel="stylesheet">
 
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
   <!-- Template Main CSS File -->
   <link href="{{url('backend/css/style.css')}}" rel="stylesheet">
 
@@ -209,7 +212,12 @@
 
           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
             <li class="dropdown-header">
-              <h6>Sayantan Bhattacharya</h6>
+              <h6>
+                @if(Auth::check())
+                {{ Auth::user()->first_name }} {{ Auth::user()->last_name }}
+                @else Guest
+                @endif
+              </h6>
               <span>Manager</span>
             </li>
             <li>
@@ -247,9 +255,9 @@
             </li>
 
             <li>
-              <a class="dropdown-item d-flex align-items-center" href="#">
+              <a class="dropdown-item d-flex align-items-center" href="{{ route('logout') }}">
                 <i class="bi bi-box-arrow-right"></i>
-                <span>Sign Out</span>
+                <span>Logout</span>
               </a>
             </li>
 
