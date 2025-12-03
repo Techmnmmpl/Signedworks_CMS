@@ -4,42 +4,42 @@
     <ul class="sidebar-nav" id="sidebar-nav">
 
       <li class="nav-item">
-        <a class="nav-link " href="{{ url('/dashboard') }}">
+        <a class="nav-link " href="{{ route('dashboard') }}">
           <i class="bi bi-grid"></i>
           <span>Dashboard</span>
         </a>
       </li><!-- End Dashboard Nav -->
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ url('/users') }}">
+        <a class="nav-link collapsed" href="{{ route('users') }}">
           <i class="bi bi-person"></i>
           <span>Users</span>
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ url('/artcategorylist') }}">
+        <a class="nav-link collapsed" href="{{ route('artcategorylist') }}">
           <i class="bi bi-gem"></i>
           <span>Art Category</span>
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ url('/art-list') }}">
+        <a class="nav-link collapsed" href="{{ route('artlist') }}">
           <i class="bi bi-gem"></i>
           <span>Art</span>
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="">
-          <i class="bi bi-journal-text"></i>
-          <span>Result</span>
+        <a class="nav-link collapsed" href="{{ route('profile') }}">
+          <i class="bi bi-person"></i>
+          <span>Profile</span>
         </a>
       </li>
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ url('/lab-reports') }}">
+        <a class="nav-link collapsed" href="">
           <i class="bi bi-bar-chart"></i>
           <span>Report</span>
         </a>

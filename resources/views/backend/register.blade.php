@@ -112,7 +112,11 @@
                       <p class="small mb-0">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
                     </div>
                   </form>
-
+                  @if ($errors->any())
+                      <div class="alert alert-danger">
+                          {{ $errors->first() }}
+                      </div>
+                  @endif
                 </div>
               </div>
 

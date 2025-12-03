@@ -48,12 +48,12 @@
                   <input type="text" name="price" class="form-control" id="inputPrice" value="{{ $art->price }}" placeholder="Enter Price">
                 </div>
                 <div class="col-4">
-                  <label for="inputHeight" class="form-label">Height</label>
+                  <label for="inputHeight" class="form-label">Height (inches)</label>
                   <input type="text" name="height" class="form-control" id="inputHeight" value="{{ $art->height }}" placeholder="Enter Height">
                 </div>
 
                 <div class="col-4">
-                  <label for="inputWidth" class="form-label">Width</label>
+                  <label for="inputWidth" class="form-label">Width (inches)</label>
                   <input type="text" name="width" class="form-control" id="inputWidth" value="{{ $art->width }}" placeholder="Enter Width">
                 </div>
                 
