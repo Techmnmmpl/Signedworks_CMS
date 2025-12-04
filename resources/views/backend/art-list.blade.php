@@ -43,10 +43,10 @@
                       </tr>
                     </thead>
                     <tbody>
-                      @foreach($art as $art) 
+                      @foreach($art as $art)  
                       <tr>
                         <th scope="row">{{$art->art_id}}</th>
-                        <td>{{$art->art_name}}</td>
+                        <td>{{$art->art_name}}</td> 
                         <td>{{$art->categoryInfo->category_name ?? 'No Category' }}</td>  <!--Accessing category name via relationship -->
                         <td>{{$art->price}}</td>
                         <td>{{$art->height}}</td>
