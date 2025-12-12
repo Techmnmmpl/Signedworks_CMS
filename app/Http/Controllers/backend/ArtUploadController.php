@@ -28,8 +28,9 @@ class ArtUploadController extends Controller
         $art->price = $request->input('price');
         $art->height = $request->input('height');
         $art->width = $request->input('width');
+        $fileName = time().'_'.$request->file('main_image')->getClientOriginalName();
+        $art->main_image = $request->file('main_image')->storeAs('art_images', $fileName, 'public');
         $art->save();
-        
         // Redirect back with a success message
         return redirect('/art-list');
     }
@@ -37,13 +38,18 @@ class ArtUploadController extends Controller
     public function delete($id)
     {
         $art = Art::find($id);
-        
         if ($art) {
+            // Delete image from storage
+            if ($art->main_image && file_exists(storage_path('app/public/' . $art->main_image))) {
+                unlink(storage_path('app/public/' . $art->main_image));
+            }
+
+            // Delete DB record
             $art->delete();
-            return redirect()->back();
-        } else {
-            return redirect('/art-list')->with('error', 'Art not found.');
+            return redirect()->back()->with('success', 'Art deleted successfully.');
         }
+
+        return redirect('/art-list')->with('error', 'Art not found.');
     }
 
     public function edit($id)
@@ -63,12 +69,26 @@ class ArtUploadController extends Controller
     
     public function update($id, Request $request)
     {
-        $art = Art::find($id);
+        $art = Art::findOrFail($id);
         $art->art_name = $request->input('art_name');
         $art->category = $request->input('category');
         $art->price = $request->input('price');
         $art->height = $request->input('height');
         $art->width = $request->input('width');
+
+        // Update image if new image uploaded
+        if ($request->hasFile('main_image')) {
+
+            // Delete old image
+            if ($art->main_image && file_exists(storage_path('app/public/' . $art->main_image))) {
+                unlink(storage_path('app/public/' . $art->main_image));
+            }
+
+            // Upload new image
+            $fileName = time() . '_' . $request->file('main_image')->getClientOriginalName();
+            $art->main_image = $request->file('main_image')->storeAs('art_images', $fileName, 'public');
+        }
+        
         $art->save();
         return redirect('/art-list');
         

@@ -57,6 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/art-upload/update/{id}', [ArtUploadController::class, 'update'])->name('art-upload.update');
     
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-    Route::post('/profile', [ProfileController::class, 'create'])->name('profile.create');
+    Route::post('/profile/save', [ProfileController::class, 'save'])->name('profile.save');
+
     
 });

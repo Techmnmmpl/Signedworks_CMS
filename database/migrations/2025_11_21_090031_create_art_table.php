@@ -18,6 +18,7 @@ return new class extends Migration
             $table->decimal('price', 10, 2)->nullable(false);
             $table->string('height');
             $table->string('width');
+            $table->text('main_image')->nullable();
             $table->timestamps();
         });
     }

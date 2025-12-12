@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id('profile_id');
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->string('profile_img')->nullable();
-            $table->string('banner_img')->nullable();
+            $table->text('profile_img')->nullable();
+            $table->text('banner_img')->nullable();
             $table->string('profile_name',100);
             $table->text('about')->nullable();
             $table->string('country',100);

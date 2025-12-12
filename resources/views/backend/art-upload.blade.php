@@ -22,7 +22,7 @@
               <h5 class="card-title">Art Details</h5>
 
               <!-- Multi Columns Form -->
-              <form action="{{ $url }}" method="post" class="row g-3">
+              <form action="{{ $url }}" method="post" enctype="multipart/form-data" class="row g-3">
                 @csrf
                 <div class="col-md-6">
                   <label for="yourName" class="form-label">Art Name</label>
@@ -56,11 +56,17 @@
                   <label for="inputWidth" class="form-label">Width (inches)</label>
                   <input type="text" name="width" class="form-control" id="inputWidth" value="{{ $art->width }}" placeholder="Enter Width">
                 </div>
+
+                <div class="col-4">
+                  <label for="inputWidth" class="form-label">Art Image</label>
+                  <input type="file" name="main_image" class="form-control" id="inputWidth" >
+                  <img src="{{ asset('storage/' . $art->main_image) }}" alt="Art Image" width="100"></img>
+                </div>
                 
                 <div class="text-center">
-                      <button type="submit" class="btn btn-primary">Submit</button>
-                      <button type="reset" class="btn btn-secondary">Reset</button>
-                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                  </div>
               </form><!-- End Multi Columns Form -->
 
             </div>
