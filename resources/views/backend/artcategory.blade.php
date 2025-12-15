@@ -22,17 +22,17 @@
               <h5 class="card-title">Category Details</h5>
 
               <!-- Multi Columns Form -->
-              <form action="{{ route ('artcategory.create')}}" method="post" class="row g-3">
+              <form action="{{ $url }}" method="post" class="row g-3">
                 @csrf
                 <div class="col-md-6">
                   <label for="yourCategory" class="form-label">Category Name</label>
-                  <input type="text" name="category_name" class="form-control" id="yourCategory" placeholder="Enter Category Name" value="{{ $category->category_name }}" required>
+                  <input type="text" name="category_name" class="form-control" id="yourCategory" placeholder="Enter Category Name" value="{{ $category->category_name }}">
                   <div class="invalid-feedback">Please, enter Category name.</div>
                 </div>
 
                 <div class="col-md-6">
                   <label for="yourDescription" class="form-label">Description</label>
-                  <input type="text" name="description" class="form-control" id="yourDescription" placeholder="Enter Description" value="{{ $category->description }}" required>
+                  <input type="text" name="category_description" class="form-control" id="yourDescription" placeholder="Enter Description" value="{{ $category->category_description }}">
                   <div class="invalid-feedback">Please, enter Description name.</div>
                 </div>
                 
@@ -41,7 +41,11 @@
                   <button type="reset" class="btn btn-secondary">Reset</button>
                 </div>
               </form><!-- End Multi Columns Form -->
-
+              @if ($errors->any())
+                  <div class="alert alert-danger">
+                      {{ $errors->first() }}
+                  </div>
+              @endif
             </div>
           </div>
 

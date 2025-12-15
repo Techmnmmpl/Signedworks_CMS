@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('art_category', function (Blueprint $table) {
             $table->id('category_id');
             $table->string('category_name');
-            $table->text('description');
+            $table->text('category_description')->nullable();
             $table->timestamps();
         });
     }

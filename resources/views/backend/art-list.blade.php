@@ -34,11 +34,11 @@
                     <thead>
                       <tr>
                         <th scope="col">Art Id</th>
+                        <th scope="col">Art Image</th>
                         <th scope="col">Art Name</th>
                         <th scope="col">Category</th>
                         <th scope="col">Price</th>
-                        <th scope="col">Height</th>
-                        <th scope="col">Width</th>
+                        <th scope="col">Status</th>
                         <th scope="col">Action</th>
                       </tr>
                     </thead>
@@ -46,11 +46,11 @@
                       @foreach($art as $art)  
                       <tr>
                         <th scope="row">{{$art->art_id}}</th>
+                        <td><img src="{{ asset('storage/' . $art->main_image) }}" alt="Art Image" style="height:50px; width:50px; object-fit:cover;"></img> </td>
                         <td>{{$art->art_name}}</td> 
                         <td>{{$art->categoryInfo->category_name ?? 'No Category' }}</td>  <!--Accessing category name via relationship -->
                         <td>{{$art->price}}</td>
-                        <td>{{$art->height}}</td>
-                        <td>{{$art->width}}</td>
+                        <td>{{$art->status}}</td>
                         <td>
                           <a href="{{ url('/art-upload/edit/') }}/{{ $art->art_id }}"><span class="badge bg-primary">Edit</span></a>
                           <a href="{{ url('/art-upload/delete/') }}/{{ $art->art_id }}"><span class="badge bg-danger">Delete</span></a>

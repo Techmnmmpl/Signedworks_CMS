@@ -60,12 +60,16 @@
                 <div class="col-4">
                   <label for="inputWidth" class="form-label">Art Image</label>
                   <input type="file" name="main_image" class="form-control" id="inputWidth" >
-                  <img src="{{ asset('storage/' . $art->main_image) }}" alt="Art Image" width="100"></img>
+                    @if($art && $art->main_image)
+                        <img src="{{ asset('storage/'.$art->main_image) }}" alt="Art Image" height="200" width="200" >
+                    @else
+                        <img src="{{ asset('backend/img/default-image.jpg') }}" alt="Default Art Image" height="200" width="200">
+                    @endif
                 </div>
                 
                 <div class="text-center">
                     <button type="submit" class="btn btn-primary">Submit</button>
-                    <button type="reset" class="btn btn-secondary">Reset</button>
+                    <a href="{{ route('artcategory'); }}"><button type="reset" class="btn btn-secondary">Reset</button></
                   </div>
               </form><!-- End Multi Columns Form -->
 

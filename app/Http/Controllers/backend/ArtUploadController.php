@@ -9,6 +9,13 @@ use App\Models\ArtCategory;
 
 class ArtUploadController extends Controller
 {
+    public function show()
+    {
+        $art = Art::with('categoryInfo')->get(); // Eager load category information
+        $data = compact('art');
+        return view('backend.art-list')->with($data);
+    }
+
     public function index()
     {
         $categories = ArtCategory::all();
@@ -23,6 +30,7 @@ class ArtUploadController extends Controller
     public function create(Request $request)
     {
         $art = new Art();
+        $art->user_id = auth()->id();
         $art->art_name = $request->input('art_name');
         $art->category = $request->input('category');
         $art->price = $request->input('price');

@@ -44,7 +44,7 @@
                       <tr>
                         <th scope="row">{{$category->category_id}}</th>
                         <td>{{$category->category_name}}</td>
-                        <td>{{$category->description}}</td>
+                        <td>{{$category->category_description}}</td>
                         <td>
                           <a href="{{ url('/artcategory/edit/') }}/{{ $category->category_id }}"><span class="badge bg-primary">Edit</span></a>
                           <a href="{{ url('/artcategory/delete/') }}/{{ $category->category_id }}"><span class="badge bg-danger">Delete</span></a>

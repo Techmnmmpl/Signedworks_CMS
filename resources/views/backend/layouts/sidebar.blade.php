@@ -25,9 +25,30 @@
       </li>
 
       <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('artmediumlist') }}">
+          <i class="bi bi-gem"></i>
+          <span>Art Medium</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('artstylelist') }}">
+          <i class="bi bi-gem"></i>
+          <span>Art Style</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('arttaglist') }}">
+          <i class="bi bi-gem"></i>
+          <span>Art Tag</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('artlist') }}">
           <i class="bi bi-gem"></i>
-          <span>Art</span>
+          <span>Art Work</span>
         </a>
       </li>
 

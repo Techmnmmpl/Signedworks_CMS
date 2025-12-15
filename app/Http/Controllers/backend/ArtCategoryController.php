@@ -8,6 +8,13 @@ use App\Models\ArtCategory;
 
 class ArtCategoryController extends Controller
 {
+    public function show()
+    {
+        $category = ArtCategory::all();
+        $data = compact('category');
+        return view('backend.artcategorylist')->with($data);
+    }
+
     public function index()
     {
         $category = new ArtCategory();
@@ -19,9 +26,14 @@ class ArtCategoryController extends Controller
 
     public function create(Request $request)
     {   
+        $request->validate([
+            'category_name' => 'required|string|max:255',
+            'category_description' => 'nullable|string|max:255',
+        ]);
+
         $category = new ArtCategory();
         $category->category_name = $request->input('category_name');
-        $category->description = $request->input('description');
+        $category->category_description = $request->input('category_description');
         $category->save();
         
         // Redirect back with a success message
@@ -60,7 +72,7 @@ class ArtCategoryController extends Controller
         
         if ($category) {
             $category->category_name = $request->input('category_name');
-            $category->description = $request->input('description');
+            $category->category_description = $request->input('category_description');
             $category->save();
             
             return redirect('/artcategorylist');
