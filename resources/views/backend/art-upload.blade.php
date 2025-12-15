@@ -40,7 +40,42 @@
                       </option>
                     @endforeach
                   </select>
+                </div>
 
+                <div class="col-md-4">
+                  <label for="inputMedium" class="form-label">Art Medium</label>
+                  <select name="medium" class="form-select">
+                    @foreach($medium as $med)
+                      <option value="{{ $med->medium_id }}"
+                          {{ isset($art) && $art->category == $med->medium_id ? 'selected' : '' }}>
+                          {{ $med->medium_name }}
+                      </option>
+                    @endforeach
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="inputStyle" class="form-label">Art Style</label>
+                  <select name="style" class="form-select">
+                    @foreach($style as $style)
+                      <option value="{{ $style->style_id }}"
+                          {{ isset($art) && $art->style == $style->style_id ? 'selected' : '' }}>
+                          {{ $style->style_name }}
+                      </option>
+                    @endforeach
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="inputTag" class="form-label">Art Tag</label>
+                  <select name="tag" class="form-select">
+                    @foreach($tag as $tag)
+                      <option value="{{ $tag->tag_id }}"
+                          {{ isset($art) && $art->tag == $tag->tag_id ? 'selected' : '' }}>
+                          {{ $tag->tag_name }}
+                      </option>
+                    @endforeach
+                  </select>
                 </div>
 
                 <div class="col-4">

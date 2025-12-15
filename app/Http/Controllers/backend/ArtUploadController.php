@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Art;
 use App\Models\ArtCategory;
+use App\Models\ArtMedium;
+use App\Models\ArtStyle;
+use App\Models\ArtTag;
 
 class ArtUploadController extends Controller
 {
@@ -19,12 +22,15 @@ class ArtUploadController extends Controller
     public function index()
     {
         $categories = ArtCategory::all();
+        $medium = ArtMedium::all();
+        $style = ArtStyle::all();
+        $tag = ArtTag::all();
         $art = new Art();
         $url=url('/art-upload');
         $title="Upload New Artwork";
         $data=compact('art','url', 'title');
 
-        return view('backend.art-upload', compact('art', 'url', 'title', 'categories'));
+        return view('backend.art-upload', compact('art', 'url', 'title', 'categories', 'medium', 'style', 'tag' ));
     }
 
     public function create(Request $request)
@@ -33,6 +39,9 @@ class ArtUploadController extends Controller
         $art->user_id = auth()->id();
         $art->art_name = $request->input('art_name');
         $art->category = $request->input('category');
+        $art->medium = $request->input('medium');
+        $art->style = $request->input('style');
+        $art->tag = $request->input('tag');
         $art->price = $request->input('price');
         $art->height = $request->input('height');
         $art->width = $request->input('width');
@@ -63,6 +72,9 @@ class ArtUploadController extends Controller
     public function edit($id)
     {
         $categories = ArtCategory::select('category_id', 'category_name')->get();
+        $medium = ArtMedium::select('medium_id', 'medium_name')->get();
+        $style = ArtStyle::select('style_id', 'style_name')->get();
+        $tag = ArtTag::select('tag_id', 'tag_name')->get();
         $art = Art::find($id);
         
         if(is_null($art)) {
@@ -71,7 +83,7 @@ class ArtUploadController extends Controller
 
         $url=url('/art-upload/update/') ."/". $id;
         $title="Update Artwork Details";
-        return view('backend.art-upload', compact('art', 'url', 'title', 'categories'));
+        return view('backend.art-upload', compact('art', 'url', 'title', 'categories', 'medium', 'style', 'tag' ));
         
     }
     
@@ -80,6 +92,9 @@ class ArtUploadController extends Controller
         $art = Art::findOrFail($id);
         $art->art_name = $request->input('art_name');
         $art->category = $request->input('category');
+        $art->medium = $request->input('medium');
+        $art->style = $request->input('style');
+        $art->tag = $request->input('tag');
         $art->price = $request->input('price');
         $art->height = $request->input('height');
         $art->width = $request->input('width');
